@@ -1,0 +1,307 @@
+{
+  "project": "Lagonoy Building Permit System",
+  "description": "A JSON representation of the frontend UI/UX based on provided design mockups.",
+  "theme": {
+    "palette": {
+      "primary": "#4299E1",
+      "secondary": "#E53E3E",
+      "background_light": "#F7FAFC",
+      "background_dark": "#EDF2F7",
+      "sidebar_background": "#1A202C",
+      "sidebar_text": "#E2E8F0",
+      "text_primary": "#2D3748",
+      "text_secondary": "#718096",
+      "success": "#48BB78",
+      "warning": "#F59E0B",
+      "border": "#E2E8F0"
+    },
+    "typography": {
+      "font_family": "Inter, sans-serif",
+      "base_font_size": "16px",
+      "header_font_size": "24px"
+    },
+    "layout": {
+      "border_radius": "8px",
+      "card_shadow": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+      "spacing_unit": "8px"
+    }
+  },
+  "screens": {
+    "login": {
+      "name": "Login Screen",
+      "layout": "split_screen_image_right",
+      "components": [
+        {
+          "type": "logo",
+          "properties": {
+            "src": "assets/lagonoy_logo.png",
+            "alt": "Bayan ng Lagonoy Seal"
+          }
+        },
+        {
+          "type": "title",
+          "properties": {
+            "text": "LAGONOY BUILDING MANAGEMENT SYSTEM"
+          }
+        },
+        {
+          "type": "form",
+          "name": "login_form",
+          "fields": [
+            {
+              "name": "username",
+              "label": "Username",
+              "type": "text",
+              "icon": "user"
+            },
+            {
+              "name": "password",
+              "label": "Password",
+              "type": "password",
+              "icon": "eye"
+            },
+            {
+              "name": "department",
+              "label": "Select",
+              "type": "select",
+              "options": [
+                "Office of the Building Official",
+                "Division Office",
+                "Bureau of Fire Protection",
+                "Zoning Division Department"
+              ]
+            }
+          ],
+          "actions": [
+            {
+              "type": "submit_button",
+              "text": "LOGIN"
+            }
+          ]
+        }
+      ]
+    },
+    "admin_layout": {
+      "name": "Main Admin Layout",
+      "layout": "two_column_sidebar_left",
+      "sidebar": {
+        "components": [
+          {
+            "type": "branding",
+            "properties": {
+              "logo_src": "assets/lagonoy_logo.png",
+              "department_name": "Zoning Division Department"
+            }
+          },
+          {
+            "type": "navigation",
+            "links": [
+              {
+                "text": "Overview",
+                "icon": "home",
+                "path": "/overview"
+              },
+              {
+                "text": "All Records",
+                "icon": "file-text",
+                "path": "/records"
+              },
+              {
+                "text": "Schedules",
+                "icon": "calendar",
+                "path": "/schedules"
+              }
+            ]
+          },
+          {
+            "type": "logout_button",
+            "properties": {
+              "text": "Logout"
+            }
+          }
+        ]
+      },
+      "main_content": {
+        "header": {
+          "type": "content_header",
+          "components": [
+            {
+              "type": "greeting",
+              "properties": {
+                "text": "Good Morning!",
+                "user_name": "Mikaela V.",
+                "user_avatar": "assets/avatar.png"
+              }
+            },
+            {
+              "type": "search_bar",
+              "properties": {
+                "placeholder": "Search Applicant Records"
+              }
+            }
+          ]
+        },
+        "pages": {
+          "overview": {
+            "name": "Overview Page",
+            "components": [
+              {
+                "type": "stat_card",
+                "properties": {
+                  "title": "Total Registered Building Establishment",
+                  "value": "54,123"
+                }
+              },
+              {
+                "type": "summary_cards",
+                "cards": [
+                  { "label": "Pending Evaluation", "count": 5 },
+                  { "label": "Approved", "count": 10 },
+                  { "label": "Disapproved", "count": 2 },
+                  { "label": "Subject for Resubmission", "count": 1 }
+                ]
+              },
+              {
+                "type": "notification_panel"
+              },
+              {
+                "type": "data_table",
+                "reference": "records_table"
+              }
+            ]
+          },
+          "all_records": {
+            "name": "All Records Page",
+            "components": [
+              {
+                "type": "tabs",
+                "tabs": [
+                  "All",
+                  "Pending",
+                  "Approved",
+                  "Disapproved",
+                  "Subject for Resubmission"
+                ]
+              },
+              {
+                "type": "data_table",
+                "name": "records_table",
+                "properties": {
+                  "headers": [
+                    "Application No.",
+                    "Project Location",
+                    "Project Reg. Evaluation",
+                    "Evaluations",
+                    "Actions"
+                  ],
+                  "rows": [
+                    {
+                      "application_no": "123-4568-0",
+                      "project_location": "San Ramon, Lag...",
+                      "status": "Pending",
+                      "evaluations": [
+                        { "step": 1, "status": "complete" },
+                        { "step": 2, "status": "issue" },
+                        { "step": 3, "status": "pending" },
+                        { "step": 4, "status": "complete" },
+                        { "step": 5, "status": "pending" },
+                        { "step": 6, "status": "complete" },
+                        { "step": 7, "status": "pending" },
+                        { "step": 8, "status": "complete" },
+                        { "step": 9, "status": "pending" }
+                      ],
+                      "actions": ["delete", "edit"]
+                    }
+                  ]
+                }
+              }
+            ]
+          },
+          "schedules": {
+            "name": "Schedules Page",
+            "components": [
+              {
+                "type": "calendar",
+                "properties": {
+                  "default_view": "month",
+                  "events": [
+                    { "date": "2024-03-07", "time": "9:00 AM", "title": "Meeting" },
+                    { "date": "2024-03-26", "time": "9:00 AM", "title": "Building Evaluation" },
+                    { "date": "2024-03-28", "time": "9:00 AM", "title": "Building Inspection Report" }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "application_form": {
+      "name": "Application for Zoning Permit",
+      "layout": "form_wizard",
+      "steps": [
+        {
+          "name": "Owner Information",
+          "fields": [
+            { "name": "residence_type", "label": "", "type": "radio", "options": ["Residential", "Non-Residential"] },
+            { "name": "owner_first_name", "label": "First Name", "type": "text", "value": "Rey Mon" },
+            { "name": "owner_middle_name", "label": "Middle Name", "type": "text", "value": "Bustamante" },
+            { "name": "owner_last_name", "label": "Last Name", "type": "text", "value": "Valdazar" },
+            { "name": "owner_suffix", "label": "Suffix", "type": "text" },
+            { "name": "owner_country", "label": "Country", "type": "text", "value": "PHILIPPINES" },
+            { "name": "owner_province", "label": "Province", "type": "text", "value": "CAMARINES SUR" },
+            { "name": "owner_city", "label": "City/Municipality", "type": "text", "value": "LAGONOY" },
+            { "name": "owner_street", "label": "Street", "type": "text", "value": "Pamor St." },
+            { "name": "owner_barangay", "label": "Barangay", "type": "text", "value": "SANTA MARIA" },
+            { "name": "owner_zip_code", "label": "Zip Code", "type": "text", "value": "4425" },
+            { "name": "owner_mobile_number", "label": "Owner's Mobile Number", "type": "text", "value": "+63 931-997-0000" },
+            { "name": "owner_email", "label": "Email Address", "type": "email", "value": "reymon.valdazar@gmail.com" }
+          ]
+        },
+        {
+          "name": "Property Information",
+          "fields": [
+            { "name": "municipality", "label": "Municipality", "type": "text" },
+            { "name": "development", "label": "Development", "type": "text" },
+            { "name": "lot", "label": "Lot", "type": "text" },
+            { "name": "section", "label": "Section", "type": "text" },
+            { "name": "work_site_address", "label": "Proposed Work Site Address: Tax Parcel ID:", "type": "text" },
+            { "name": "tax_parcel_id", "label": "Tax Parcel ID", "type": "text" },
+            { "name": "lot_width", "label": "Lot Width", "type": "text" },
+            { "name": "lot_depth", "label": "Lot Depth", "type": "text" },
+            { "name": "lot_size", "label": "Lot Size (Acres or Sq.ft.)", "type": "text" },
+            { "name": "in_floodplain", "label": "Property within Floodplain", "type": "radio", "options": ["Yes", "No"] },
+            { "name": "market_value", "label": "If Yes, Market Value of Property", "type": "text" },
+            { "name": "has_elevation_cert", "label": "Do you have an elevation certificate", "type": "radio", "options": ["Yes", "No"] },
+            { "name": "in_historic_district", "label": "Property located in Historic District", "type": "radio", "options": ["Yes", "No"] }
+          ]
+        },
+        {
+          "name": "Construction",
+          "fields": [
+            { "name": "structure_type_1", "label": "Erect a Structure", "type": "checkbox", "options": ["Principal", "Accessory"] },
+            { "name": "structure_size_1", "label": "Size (length, width and height) i.e. 20' L, 15' W, 12' H)", "type": "text" },
+            { "name": "structure_type_2", "label": "Erect a Structure", "type": "checkbox", "options": ["Principal", "Accessory"] },
+            { "name": "structure_size_2", "label": "Size (length, width and height) i.e. 20' L, 15' W, 12' H)", "type": "text" },
+            { "name": "height", "label": "Height", "type": "text" },
+            { "name": "swimming_pool", "label": "Install a Swimming Pool", "type": "checkbox", "options": ["Principal", "Accessory"] },
+            { "name": "erect_sign", "label": "Erect a Sign (Provide sign proof along with plot plan)", "type": "checkbox" },
+            { "name": "sign_copy_change", "label": "Sign Copy Change (Provide sign proof)", "type": "checkbox" },
+            { "name": "sign_type", "label": "Type", "type": "radio", "options": ["Wall Mounted", "Ground", "Roof", "Other (Please Specify)"] },
+            { "name": "other_sign_type", "label": "Other (Please Specify)", "type": "text" },
+            { "name": "sign_height", "label": "Height (distance from top of sign to ground) (feet)", "type": "text" },
+            { "name": "sign_size", "label": "Size (length and height of sign face) i.e. 6' L X 18\" H)", "type": "text" },
+            { "name": "project_description", "label": "PROJECT DESCRIPTION Provide a narrative which explains the proposed project based upon the items checked in the previous section (III)", "type": "textarea" },
+            { "name": "sewage_disposal", "label": "Sewage Disposal", "type": "radio", "options": ["Public Sewer", "On-Lot"] },
+            { "name": "water_supply", "label": "Water Supply", "type": "radio", "options": ["Public Sewer", "On-Lot"] }
+          ]
+        }
+      ],
+      "navigation": {
+        "back_button": { "text": "Previous" },
+        "next_button": { "text": "Next" },
+        "submit_button": { "text": "Submit" }
+      }
+    }
+  }
+}
